@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { apiClient } from "@/api/apiClient";
 import ReportForm from "@/components/voz/ReportForm";
 import ReportCard from "@/components/voz/ReportCard";
 import { motion } from "framer-motion";
@@ -9,7 +9,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    const data = await base44.entities.Report.list("-created_date", 12);
+    const data = await apiClient.entities.Report.list("-created_date", 12);
     setReports(data);
     setLoading(false);
   };

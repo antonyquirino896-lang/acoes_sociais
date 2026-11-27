@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
+import { apiClient } from "@/api/apiClient";
 import { CATEGORIES, STATUS } from "@/lib/categories";
 import StatCard from "@/components/voz/StatCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,14 +13,14 @@ export default function Painel() {
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    const data = await base44.entities.Report.list("-created_date", 500);
+    const data = await apiClient.entities.Report.list("-created_date", 500);
     setReports(data);
     setLoading(false);
   };
   useEffect(() => { load(); }, []);
 
   const updateStatus = async (id, status) => {
-    await base44.entities.Report.update(id, { status });
+    await apiClient.entities.Report.update(id, { status });
     load();
   };
 

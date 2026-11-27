@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { apiClient } from "@/api/apiClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,7 +24,7 @@ export default function ReportForm({ onSubmitted }) {
     e.preventDefault();
     if (!category || !description || !street) return;
     setSubmitting(true);
-    await base44.entities.Report.create({
+    await apiClient.entities.Report.create({
       category, description, street,
       reporter_name: reporterName || undefined,
     });

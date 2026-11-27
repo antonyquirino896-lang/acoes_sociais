@@ -1,77 +1,58 @@
-# Base44 Project
+# Voz Cidade Verde — Desenvolvimento Local
 
-Use this repository to run and edit the app locally, then publish changes back through Base44.
+Este repositório contém a aplicação frontend. Integrações específicas da plataforma foram removidas para permitir desenvolvimento local independente.
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+## Pré-requisitos
 
-## Prerequisites
+1. Node.js (LTS) e npm — recomendo instalar via `nvm` (por usuário) ou NodeSource (system-wide).
 
-1. Clone the repository using the project's Git URL.
-2. Navigate to the project directory.
-3. Install dependencies: `npm install`.
-4. Install the Base44 CLI: `npm install -g base44@latest`.
-
-See the [Base44 CLI docs](https://docs.base44.com/developers/references/cli/get-started/overview) if you want to run Base44 commands directly.
-
-## Run Locally
-
-Run the full local development environment from the project root:
+Instalação com `nvm` (recomendada):
 
 ```bash
-base44 dev
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+nvm install --lts
 ```
 
-`base44 dev` starts the local Base44 development backend and, when this app is configured for it, also starts the frontend dev server for you. Use the frontend URL printed by the command.
+Instalação system-wide (NodeSource):
 
-For example, when the Base44 project config includes a `serveCommand`, `base44 dev` can launch the frontend too:
-
-```json5
-{
-  "site": {
-    "serveCommand": "npm run dev"
-  }
-}
+```bash
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
 ```
 
-In a Base44 project this lives in `base44/config.jsonc`.
+2. Instalar dependências do projeto:
 
-## Run Only The Frontend
+```bash
+npm install
+```
 
-If you only want to work on the frontend against the hosted Base44 backend, run:
+## Como rodar em desenvolvimento
+
+Inicie o servidor Vite local:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Abra o endereço impresso pelo Vite (normalmente `http://localhost:5173`).
 
-## Use The Hosted Backend
+## Mock de autenticação (desenvolvimento)
 
-For frontend-only development, create or update `.env.local` in the project root:
+O projeto agora usa um cliente `src/api/apiClient.js` que implementa um mock em `localStorage`.
 
-```bash
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
+- Registrar via UI envia um OTP fixo `123456`.
+- Você também pode pré-criar um usuário no console do browser:
+
+```js
+localStorage.setItem('dev_users', JSON.stringify([{ id: 'u_1', email: 'dev@local', password: 'senha', name: 'Dev', role: 'admin' }]));
+localStorage.setItem('dev_access_token', 'dev@local');
 ```
 
-`VITE_BASE44_APP_ID` identifies the Base44 app.
+## Testes e publicação
 
-`VITE_BASE44_APP_BASE_URL` tells the Base44 Vite plugin where to send local `/api` requests. Point it at your deployed Base44 app URL when you want the local frontend to use the hosted backend.
+Este repositório foi adaptado para desenvolvimento local. Se quiser re-integrar a plataforma de publicação original posteriormente, eu posso ajudar a restaurar a configuração removida.
 
-When you use `base44 dev`, the command injects the local Base44 values for you, so `.env.local` is mainly needed for frontend-only workflows.
-
-## Publish Your Changes
-
-After pushing your changes to git, open the Base44 dashboard and publish the app:
-
-```bash
-base44 dashboard open
-```
-
-## Docs & Support
-
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
-
-Base44 CLI command reference: [https://docs.base44.com/developers/references/cli/commands/introduction](https://docs.base44.com/developers/references/cli/commands/introduction)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+---
+Se quiser, eu posso tentar instalar `node`/`npm` neste ambiente e executar `npm install` + `npm run dev` para testar; prefere que eu execute os comandos aqui ou que eu apenas forneça os passos e você execute localmente?
